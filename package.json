@@ -6,7 +6,7 @@
   "description": "المكتبة الشاملة: سراج وكتب التعبير ونظمه وكتب الفراسة وقواعد التعبير",
   "scripts": {
     "dev": "node scripts/sync_content.mjs && vite",
-    "build": "node scripts/sync_content.mjs && tsc --noEmit && vite build",
+    "build": "node scripts/sync_content.mjs && tsc --noEmit && vite build && node scripts/slim_web.mjs",
     "preview": "vite preview",
     "test": "node tests/chat.mjs && node tests/assistant-chat.mjs && node tests/understanding.mjs && node tests/visits.mjs",
     "build:android": "node scripts/sync_content.mjs && tsc --noEmit && vite build --mode android && cap sync android",

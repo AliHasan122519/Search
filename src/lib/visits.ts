@@ -15,6 +15,8 @@ const setStore = (k: string, v: string) => { try { localStorage.setItem(k, v); }
 const inApp = () => APK_VERSION > 0 || !!(window as unknown as { Capacitor?: { isNativePlatform?: () => boolean } }).Capacitor?.isNativePlatform?.();
 /** the app has no server of its own: it asks the website's counter by its full address; the website asks its own */
 const base = (): string => (inApp() ? String((import.meta as { env?: { VITE_COUNT_URL?: string } }).env?.VITE_COUNT_URL ?? '') : '/api/');
+/** the website (not the app): it is the one that pays for every byte its visitors download, so it keeps to the light version of سراج */
+export const onWebsite = () => typeof window !== 'undefined' && !inApp();
 export const countingOn = () => typeof window !== 'undefined' && (inApp() ? base() !== '' : /^https?:$/.test(location.protocol));
 
 function deviceId(): string | null {
